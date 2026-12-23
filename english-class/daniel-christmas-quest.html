@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123e3d">
+<meta name="description" content="An interactive Christmas English lesson with short stories, speaking challenges and creative missions.">
+<title>Christmas Quest | English Class Daniel</title>
+<style>
+:root{--forest:#123e3d;--forest2:#215751;--pine:#35685b;--cream:#f9f5ea;--paper:#fffdf8;--red:#aa3e42;--gold:#d3a05d;--ink:#25393a;--muted:#637774;--line:#e5e8e1;--shadow:0 18px 58px rgba(25,49,45,.09)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3f1e9;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.site{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:var(--forest);color:#eaf3e9;padding:30px 21px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.brandmark{width:38px;height:38px;border:1px solid #ffffff57;border-radius:12px;display:grid;place-items:center;color:#e9c28d;font-family:Georgia,serif;font-size:24px}
+.label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.aside-label{color:#b7cec6;margin:39px 8px 12px}
+nav{display:grid;gap:6px}
+nav button{border:0;color:#d6e8e1;background:transparent;text-align:left;display:flex;align-items:center;gap:11px;border-radius:11px;padding:11px 10px;min-height:45px;font-weight:600;font-size:13px}
+nav button:hover{background:#ffffff14}
+nav button.active{background:#fff9eb;color:#174842;box-shadow:0 3px 14px #0002}
+nav .n{flex:none;width:24px;height:24px;border:1px solid currentColor;border-radius:7px;display:grid;place-items:center;font-size:11px;opacity:.8}
+.aside-bottom{margin-top:auto;padding:20px 6px 0;font-size:12px;color:#c5d7d0}
+.aside-bottom strong{color:#e9c28d}
+.progress-track{height:5px;border-radius:100px;background:#ffffff31;margin:12px 0 5px;overflow:hidden}
+.progress-fill{height:100%;background:var(--gold);width:0;transition:width .3s}
+main{min-width:0}
+.topbar{height:72px;padding:0 clamp(24px,4vw,60px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e6e7dc;background:#faf9f5}
+.topbar .meta{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#768782;font-weight:750}
+.focus-btn{background:transparent;border:1px solid #d5ded6;border-radius:100px;padding:8px 14px;color:var(--forest);font-size:12px;font-weight:700}
+.stage{max-width:1110px;margin:0 auto;padding:clamp(25px,3vw,46px) clamp(22px,4vw,58px) 68px}
+.page{display:none;animation:appear .25s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.17em;color:var(--red);text-transform:uppercase;margin:0 0 10px}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{line-height:1.12}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+h1{font-size:clamp(44px,5.7vw,76px);letter-spacing:-.05em;margin-bottom:19px}
+h2{font-size:clamp(36px,4.1vw,55px);letter-spacing:-.037em;margin-bottom:16px}
+h3{font-size:21px;letter-spacing:-.02em}
+.lead{font-size:clamp(16px,1.75vw,20px);line-height:1.6;max-width:720px;color:#536862}
+.kicker{display:inline-flex;gap:9px;align-items:center;padding:6px 12px;border-radius:100px;font-weight:800;letter-spacing:.12em;font-size:10px;text-transform:uppercase;color:#a63f44;background:#f6e7e0;margin-bottom:16px}
+.mission-header{margin-bottom:25px}
+.mission-header .time{display:inline-block;font-size:12px;color:#73837f;font-weight:700;margin-top:4px}
+.panel{background:var(--paper);border:1px solid #e7e7dd;border-radius:19px;box-shadow:var(--shadow)}
+.panel-pad{padding:clamp(22px,3vw,35px)}
+.hero{background:linear-gradient(120deg,#103f3e 0%,#1b504b 55%,#537465 100%);border-radius:25px;min-height:360px;padding:clamp(27px,4vw,51px);position:relative;overflow:hidden;color:#fff;display:flex;align-items:center;box-shadow:0 20px 45px #153e3d24}
+.hero-content{position:relative;z-index:2;max-width:560px}
+.hero h1{color:#fff}
+.hero .eyebrow{color:#f2c88d}
+.hero .lead{color:#e7f0e6;max-width:470px}
+.hero-art{position:absolute;right:-8px;bottom:-12px;width:46%;height:95%;opacity:.97}
+.hero-art svg{width:100%;height:100%}
+.hero-flake{position:absolute;background:#ffffff72;width:3px;height:3px;border-radius:50%;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.18}}
+.primary,.outline,.soft{border-radius:12px;padding:11px 18px;font-size:14px;font-weight:800;border:1px solid transparent}
+.primary{background:var(--forest);color:#fff}
+.primary:hover{background:#215b50}
+.primary.light{background:#f2d39e;color:#234540}
+.primary.light:hover{background:#fbe6b7}
+.outline{color:var(--forest);border-color:#bacdc2;background:transparent}
+.outline:hover{background:#ecf2ed}
+.soft{background:#eff2eb;color:#285047}
+.soft:hover{background:#e2eae1}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:27px}
+.actions .right{margin-left:auto}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:23px}
+.info{background:#fffefb;border:1px solid var(--line);padding:21px;border-radius:16px}
+.info h3{margin:11px 0 8px;font-size:17px}
+.info p{font-size:14px;color:#627570;margin:0}
+.info .symbol{font-family:Georgia,serif;color:var(--red);font-size:32px;line-height:1}
+.scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.scene{overflow:hidden}
+.scene-illustration{height:175px;position:relative}
+.scene-illustration svg{width:100%;height:100%;display:block}
+.scene-body{padding:17px 19px 20px}
+.scene h3{margin:0 0 8px}
+.scene p{font-size:14px;color:#657772}
+.scene button{width:100%;margin-top:7px}
+.question-box{background:#edf4ed;border:1px solid #d2e0d5;border-radius:12px;padding:15px 18px;margin-top:16px}
+.question-box strong{display:block;color:#275448;font-size:12px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:7px}
+.question-box p{margin:0;color:#263e3b}
+.hidden{display:none!important}
+.reading-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:19px}
+.reading-sheet{padding:clamp(25px,4vw,46px);min-height:445px}
+.pretitle{font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#b15c57}
+.reading-sheet h3{font-size:31px;font-family:Georgia,serif;margin:11px 0 17px}
+.reading-text{font:clamp(19px,1.85vw,23px)/1.76 Georgia,"Times New Roman",serif;letter-spacing:.004em;color:#233d3e}
+.reading-aside{padding:22px;background:#e8ede4;border-radius:18px;display:flex;flex-direction:column}
+.reading-aside h3{font-size:18px;margin-bottom:8px}
+.reading-aside p{font-size:13px;color:#59736b}
+.tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#7b4e47;background:#f6ebe2;padding:5px 9px;border-radius:7px}
+.tab-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.tab{background:#fffdf8;border:1px solid #dce6dd;border-radius:10px;padding:10px 17px;font-weight:800;color:#526a60}
+.tab.active{background:#1c5048;color:#fff;border-color:#1c5048}
+.speak-questions{background:#fbf4e7;border-left:4px solid #d7a767;border-radius:10px;padding:17px 22px;margin-top:18px}
+.speak-questions p{font-size:17px;margin:8px 0 0}
+.speak-questions strong{font-size:11px;color:#955e3a;letter-spacing:.13em}
+.phrase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.phrase{background:#fffefb;border:1px solid #e4e7de;border-radius:15px;padding:20px;text-align:left;min-height:146px;transition:.15s}
+.phrase:hover{transform:translateY(-2px)}
+.phrase.selected{border:2px solid #2f6c60;background:#edf4ee;padding:19px}
+.phrase .phrase-title{font:700 24px/1.16 Georgia,serif;color:#1b4b45;margin-bottom:10px}
+.phrase .phrase-caption{font-size:13px;color:#75857c}
+.phrase-response{margin-top:18px;padding:22px 25px;background:#f6ebdb;border-radius:15px;min-height:138px}
+.phrase-response .prompt{font:600 21px/1.5 Georgia,serif}
+.scenario{display:grid;grid-template-columns:1fr 240px;overflow:hidden}
+.scenario-main{padding:clamp(24px,3.4vw,42px)}
+.scenario-label{font-size:11px;font-weight:800;color:#a44849;letter-spacing:.15em;text-transform:uppercase}
+.scenario h3{font:700 clamp(27px,3vw,39px)/1.12 Georgia,serif;margin:8px 0 14px}
+.scenario p{font-size:18px;color:#4a615a}
+.scenario-art{background:#e9eee5;display:flex;align-items:center;justify-content:center;padding:20px}
+.scenario-art svg{max-width:185px;width:100%;height:auto}
+.choice-list{display:grid;gap:9px;margin-top:17px}
+.choice{border:1px solid #d3e1d6;background:#fff;border-radius:12px;text-align:left;padding:13px 16px;font-weight:700;color:#2c4640}
+.choice:hover,.choice.picked{background:#e5f2e9;border-color:#34806c}
+.choice.picked:before{content:"✓";margin-right:9px;color:#39715f}
+.challenge{background:#eaf1ec;border-radius:13px;padding:18px 21px;margin-top:16px}
+.challenge h3{font-size:16px;color:#1d5148;margin:0 0 8px}
+.challenge p{margin:0;font-size:17px}
+.pager{display:flex;align-items:center;justify-content:space-between;margin-top:17px;gap:12px}
+.number{font-weight:800;color:#61766d;font-size:12px}
+.draw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.draw{background:#fffefa;border:1px solid #e0e6df;border-radius:15px;padding:24px 15px;min-height:165px}
+.draw .heading{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#8e5a51;font-weight:800;margin-bottom:20px}
+.draw .draw-value{font:700 clamp(19px,2vw,26px)/1.2 Georgia,serif;color:#1a4843}
+.timer-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0}
+.timer{font:700 40px/1.2 ui-monospace,Consolas,monospace;color:#244943;background:#edf1e7;border-radius:13px;padding:12px 19px;min-width:138px;text-align:center}
+.tools{display:flex;gap:9px;flex-wrap:wrap}
+.steps{display:flex;gap:9px;flex-wrap:wrap}
+.steps span{border-radius:100px;padding:7px 12px;background:#f1e7d7;color:#6f5342;font-size:13px;font-weight:750}
+.final-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.field{display:grid;gap:9px}
+.field label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#527066}
+.field select{border:1px solid #bfd0c4;border-radius:12px;padding:12px;background:white;color:#294942;width:100%}
+.pitch{background:#fff;border:1px solid #d8e4d9;border-radius:15px;margin-top:19px;padding:23px;min-height:140px}
+.pitch p{font:22px/1.55 Georgia,serif;color:#25413b;margin:0}
+.endcard{border-top:1px solid var(--line);padding:23px 0 0;margin-top:32px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.small{color:#778880;font-size:13px}
+.note{font-size:14px;color:#668078}
+.focus aside{display:none}
+.focus .site{grid-template-columns:minmax(0,1fr)}
+.focus .stage{max-width:1130px}
+footer{text-align:center;color:#7d8980;font-size:12px;padding:10px 20px 36px}
+@media(max-width:1050px){.site{grid-template-columns:205px minmax(0,1fr)}aside{padding:21px 12px}.reading-layout{grid-template-columns:1fr}.reading-aside{display:block}.scenario{grid-template-columns:1fr 160px}.scene-grid{gap:10px}}
+@media(max-width:760px){.site{display:block}aside{position:relative;height:auto;padding:17px 20px}aside nav{grid-template-columns:repeat(4,1fr);gap:5px}aside nav button{display:block;padding:7px;text-align:center;min-height:50px;font-size:10px}nav .n{margin:0 auto 4px}.aside-label,.aside-bottom{display:none}.topbar{height:54px;padding:0 20px}.stage{padding:25px 16px 45px}.scene-grid,.info-grid,.phrase-grid,.final-grid{grid-template-columns:1fr}.hero{min-height:340px;padding:28px 22px;align-items:flex-start}.hero h1{font-size:43px}.hero-content{max-width:100%}.hero-art{width:55%;opacity:.45}.hero .lead{max-width:65%}.reading-sheet{min-height:0}.scenario{grid-template-columns:1fr}.scenario-art{display:none}.draw-grid{grid-template-columns:repeat(2,1fr)}.phrase{min-height:0}.endcard{display:block}.endcard button{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="site">
+<aside>
+<div class="brand"><span class="brandmark">C</span><span>Christmas<br>Quest</span></div>
+<div class="aside-label label">Today's missions</div>
+<nav aria-label="Lesson navigation">
+<button data-go="0" class="active"><span class="n">00</span> Welcome</button>
+<button data-go="1"><span class="n">01</span> Holiday Radar</button>
+<button data-go="2"><span class="n">02</span> Reading Room</button>
+<button data-go="3"><span class="n">03</span> Say It Better</button>
+<button data-go="4"><span class="n">04</span> Quick Decisions</button>
+<button data-go="5"><span class="n">05</span> Story Generator</button>
+<button data-go="6"><span class="n">06</span> Grand Finale</button>
+</nav>
+<div class="aside-bottom"><strong id="progressText">Ready to begin</strong><div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>50 minutes of speaking, reading and creative English. No logins. No answers uploaded.</div>
+</aside>
+<main>
+<header class="topbar"><div class="meta">English Class / Daniel / December 23, 2026</div><button class="focus-btn" id="focusBtn" type="button">Focus mode</button></header>
+<div class="stage">
+<section class="page active" data-page="0">
+<div class="hero">
+<div class="hero-content"><p class="eyebrow">A special Christmas English class</p><h1>Christmas<br>Quest.</h1><p class="lead">Seven missions. One conversation. You're in control.</p><button class="primary light" type="button" data-go="1">Begin the quest →</button></div>
+<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg"><circle cx="237" cy="165" r="122" fill="#fff" opacity=".07"/><path d="M82 338h294" stroke="#fff" opacity=".25"/><path d="M178 319V105l-39 54 37-8-46 70 46-7-50 78 69-9 74 8-52-78 50 7-52-70 37 8-42-54v215" fill="#3e8a78" stroke="#a9c5ad" stroke-width="3"/><path d="M215 42l10 20 23 3-17 16 4 23-20-11-20 11 4-23-17-16 23-3z" fill="#f8d598"/><path d="M136 199q86 22 151-11M143 253q76 25 143 0" fill="none" stroke="#d6b37a" stroke-width="6" stroke-linecap="round"/><circle cx="172" cy="182" r="9" fill="#c95554"/><circle cx="251" cy="213" r="10" fill="#ffd6a4"/><circle cx="210" cy="270" r="9" fill="#ce5455"/><rect x="76" y="296" width="79" height="57" rx="7" fill="#b94a48"/><path d="M115 296v57M76 318h79" stroke="#f5d5a4" stroke-width="9"/><rect x="257" y="302" width="66" height="51" rx="7" fill="#f1c281"/><path d="M288 302v51M257 322h66" stroke="#a64a42" stroke-width="8"/><path d="m319 43 4 15 15 4-15 4-4 15-4-15-15-4 15-4z" fill="#f5d09b" opacity=".9"/><circle cx="95" cy="92" r="4" fill="#fff" opacity=".8"/><circle cx="354" cy="175" r="4" fill="#fff" opacity=".65"/></svg></div>
+</div>
+<div class="info-grid">
+<div class="info"><div class="symbol">I</div><h3>Read</h3><p>Three short Christmas stories from different places.</p></div>
+<div class="info"><div class="symbol">II</div><h3>Speak</h3><p>Give opinions, solve situations and explain your choices.</p></div>
+<div class="info"><div class="symbol">III</div><h3>Create</h3><p>Invent a Christmas story and design a new tradition.</p></div>
+</div>
+<div class="actions"><span class="note">Speak out loud. There are no grades and no perfect answers.</span><button class="primary right" data-go="1">Start Mission 01 →</button></div>
+</section>
+<section class="page" data-page="1">
+<div class="mission-header"><span class="kicker">Mission 01 · 5 min</span><h2>Holiday Radar</h2><p class="lead">Look at the scenes. Choose one, describe it, and compare it with your own Christmas.</p></div>
+<div class="scene-grid">
+<article class="panel scene"><div class="scene-illustration" style="background:#e1e9ed"><svg viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="175" fill="#d9e9ed"/><path d="M0 135q80-45 160 0t140-4v44H0z" fill="#f2f4f0"/><path d="M25 115v-48l19-20 20 20v49m92 6V58l27-26 28 26v70" fill="#dcd4c3" stroke="#72919a" stroke-width="4"/><rect x="36" y="82" width="15" height="23" fill="#f1c77b"/><rect x="174" y="76" width="20" height="27" fill="#e9b85f"/><path d="m230 136 31-77 31 77" fill="#35826d"/><path d="m238 109 24-57 22 57" fill="#39856e"/><path d="m235 91 26-54 25 54" fill="#3e856c"/><rect x="258" y="136" width="6" height="20" fill="#775f4a"/><circle cx="76" cy="36" r="3" fill="white"/><circle cx="226" cy="22" r="4" fill="white"/><circle cx="115" cy="45" r="3" fill="white"/><circle cx="264" cy="18" r="2" fill="white"/></svg></div><div class="scene-body"><h3>Snowy evening</h3><p>A quiet winter town with a decorated tree.</p><button class="outline" data-scene="0">Reveal speaking prompt</button><div class="question-box hidden" id="scene0"><strong>Speak</strong><p>What would be fun about Christmas in the snow? What could be difficult?</p></div></div></article>
+<article class="panel scene"><div class="scene-illustration" style="background:#f8dcaa"><svg viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="175" fill="#f9dd9f"/><circle cx="246" cy="35" r="26" fill="#f0a856"/><path d="M0 123q63-19 125 4t175-2v50H0z" fill="#79c5b9"/><path d="M0 143q110-14 186 0t114-3v35H0z" fill="#e8c48c"/><path d="M75 149q17-80 6-125" stroke="#816a47" stroke-width="10" fill="none"/><path d="M81 34q-40-29-67-4M82 34q-8-40 18-30M83 35q41-19 59 12M83 35q-12 24-27 43" stroke="#47876b" stroke-width="14" stroke-linecap="round"/><path d="M154 138h78l-39-38z" fill="#b44948"/><path d="M186 98v44" stroke="#fff4dd" stroke-width="5"/><rect x="220" y="119" width="29" height="25" rx="3" fill="#b9494a"/><path d="M234 119v25M220 129h29" stroke="#f8ebc1" stroke-width="5"/></svg></div><div class="scene-body"><h3>Summer Christmas</h3><p>A warm evening near the beach.</p><button class="outline" data-scene="1">Reveal speaking prompt</button><div class="question-box hidden" id="scene1"><strong>Speak</strong><p>What makes a Brazilian Christmas different from a winter Christmas?</p></div></div></article>
+<article class="panel scene"><div class="scene-illustration" style="background:#e9e2d5"><svg viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="175" fill="#eee2cd"/><rect x="30" y="30" width="240" height="113" rx="5" fill="#f9f0dd" stroke="#c9b292" stroke-width="5"/><rect x="52" y="46" width="67" height="51" fill="#aabec0"/><path d="M80 46v51M52 70h67" stroke="#e9e4d7" stroke-width="6"/><rect x="158" y="92" width="59" height="37" rx="4" fill="#a84d49"/><rect x="179" y="92" width="14" height="37" fill="#edc281"/><path d="M158 111h59" stroke="#edc281" stroke-width="9"/><path d="M137 139h113" stroke="#846b55" stroke-width="7"/><path d="M150 40l15 14 18-14 17 14 18-14" fill="none" stroke="#488571" stroke-width="8"/><circle cx="166" cy="55" r="4" fill="#d9a357"/><circle cx="199" cy="53" r="4" fill="#d66059"/></svg></div><div class="scene-body"><h3>Gift exchange</h3><p>A small gathering and a thoughtful gift.</p><button class="outline" data-scene="2">Reveal speaking prompt</button><div class="question-box hidden" id="scene2"><strong>Speak</strong><p>Does the price of a present matter? What makes a gift meaningful?</p></div></div></article>
+</div>
+<div class="actions"><span class="note">Challenge: use “because” and “however” at least once.</span><button class="primary right" data-go="2">Continue to Reading →</button></div>
+</section>
+<section class="page" data-page="2">
+<div class="mission-header"><span class="kicker">Mission 02 · 14 min</span><h2>Christmas Reading Room</h2><p class="lead">Three places, three short stories. Read each one, then answer the questions out loud.</p></div>
+<div class="tab-list" role="tablist" aria-label="Choose a story"><button class="tab active" data-read="0">Story 1 · Germany</button><button class="tab" data-read="1">Story 2 · Brazil</button><button class="tab" data-read="2">Story 3 · USA</button></div>
+<div class="reading-layout">
+<div class="panel reading-sheet">
+<div class="pretitle" id="readLocation">Cologne, Germany</div><h3 id="readTitle">An Evening at the Market</h3>
+<div class="reading-text" id="readText">On a cold December evening, Lina meets her cousin at a Christmas market in Cologne. They walk past wooden stalls, listen to music and buy a warm pretzel. Lina's cousin chooses a handmade ornament for their grandmother. When light snow begins to fall, they decide to head home. Lina realizes the best part of the evening wasn't shopping. It was spending time with someone she loves.</div>
+<div class="speak-questions hidden" id="readQuestions"><strong>Answer out loud</strong><p id="readQuestion1"></p><p id="readQuestion2"></p></div>
+</div>
+<aside class="reading-aside" style="position:static;height:auto;overflow:visible"><div><span class="tag">Reading Passport</span><h3 style="margin-top:17px;color:#244c43">Read. Think. Speak.</h3><p id="readingGoal">Look for the difference between buying things and spending time together.</p></div><div style="margin-top:auto"><button class="primary" id="readReveal" type="button" style="width:100%">Show speaking questions</button><p class="note" style="margin-top:12px">Try answering without reading the story again.</p></div></aside>
+</div>
+<div class="actions"><span class="note">After all three stories, explain one similarity and one difference.</span><button class="primary right" data-go="3">Continue to Speaking →</button></div>
+</section>
+<section class="page" data-page="3">
+<div class="mission-header"><span class="kicker">Mission 03 · 7 min</span><h2>Say It Better</h2><p class="lead">Choose an expression. Use it to give a longer, more natural answer. Then make your own sentence.</p></div>
+<div class="phrase-grid" id="phraseGrid">
+<button class="phrase selected" data-phrase="0"><div class="phrase-title">In my opinion...</div><div class="phrase-caption">Introduce your point of view</div></button>
+<button class="phrase" data-phrase="1"><div class="phrase-title">On the other hand...</div><div class="phrase-caption">Introduce a contrast</div></button>
+<button class="phrase" data-phrase="2"><div class="phrase-title">Compared with...</div><div class="phrase-caption">Make a comparison</div></button>
+<button class="phrase" data-phrase="3"><div class="phrase-title">What surprised me was...</div><div class="phrase-caption">Describe a reaction</div></button>
+<button class="phrase" data-phrase="4"><div class="phrase-title">The main reason is...</div><div class="phrase-caption">Explain your reasoning</div></button>
+<button class="phrase" data-phrase="5"><div class="phrase-title">If I had to choose...</div><div class="phrase-caption">Make a decision</div></button>
+</div>
+<div class="phrase-response"><div class="label" style="color:#9a544a;margin-bottom:7px">Your speaking mission</div><div class="prompt" id="phrasePrompt">Which Christmas tradition sounds most enjoyable to you? Begin with “In my opinion...”</div><button class="soft" id="phraseExample" style="margin-top:15px" type="button">Reveal example</button><p id="phraseModel" class="hidden small" style="font-size:16px;margin-top:13px;color:#50655e"></p></div>
+<div class="actions"><span class="note">There is more than one possible answer.</span><button class="primary right" data-go="4">Continue to Decisions →</button></div>
+</section>
+<section class="page" data-page="4">
+<div class="mission-header"><span class="kicker">Mission 04 · 8 min</span><h2>Quick Decisions</h2><p class="lead">Read the situation. Choose what you would do, then explain your decision in English.</p></div>
+<div class="panel scenario">
+<div class="scenario-main"><div class="scenario-label" id="caseLabel">Situation 01</div><h3 id="caseTitle">The Last-Minute Guest</h3><p id="caseText">A friend arrives unexpectedly for Christmas dinner. Your family has enough food, but there is no extra seat at the table.</p><div class="choice-list" id="caseChoices"></div><div class="challenge hidden" id="caseChallenge"><h3>Now defend your choice</h3><p id="caseFollowup"></p></div></div>
+<div class="scenario-art" aria-hidden="true"><svg viewBox="0 0 210 220" xmlns="http://www.w3.org/2000/svg"><rect x="33" y="46" width="146" height="125" rx="12" fill="#faf7ec" stroke="#9eb4a2" stroke-width="5"/><path d="M52 115h108" stroke="#c7d7be" stroke-width="6"/><rect x="72" y="98" width="68" height="55" rx="5" fill="#bb5354"/><path d="M104 98v55M72 126h68" stroke="#f4cd89" stroke-width="8"/><path d="M53 82q50-52 104 0" fill="none" stroke="#4e9575" stroke-width="15" stroke-linecap="round"/><circle cx="104" cy="32" r="13" fill="#f6d69d"/><path d="m104 8 6 14 15 2-11 11 2 15-12-7-12 7 2-15-11-11 15-2z" fill="#e5b577"/></svg></div>
+</div>
+<div class="pager"><button class="outline" id="casePrev" type="button">← Previous situation</button><span id="caseCount" class="number">1 / 3</span><button class="outline" id="caseNext" type="button">Next situation →</button></div>
+<div class="actions"><span class="note">Extra challenge: explain one drawback of your choice.</span><button class="primary right" data-go="5">Continue to Story Game →</button></div>
+</section>
+<section class="page" data-page="5">
+<div class="mission-header"><span class="kicker">Mission 05 · 10 min</span><h2>The Christmas Story Machine</h2><p class="lead">Shuffle four clues. You have one minute to prepare, then tell an original Christmas story.</p></div>
+<div class="draw-grid" aria-live="polite">
+<div class="draw"><div class="heading">Where?</div><div class="draw-value" id="clue0">An empty shopping mall</div></div>
+<div class="draw"><div class="heading">Who?</div><div class="draw-value" id="clue1">A forgetful inventor</div></div>
+<div class="draw"><div class="heading">The problem</div><div class="draw-value" id="clue2">All the presents disappear</div></div>
+<div class="draw"><div class="heading">The twist</div><div class="draw-value" id="clue3">A message arrives too late</div></div>
+</div>
+<div class="tools" style="margin-top:18px"><button class="primary" id="shuffle" type="button">Shuffle new clues</button><button class="outline" id="timerPrep" type="button">1 min to prepare</button><button class="outline" id="timerSpeak" type="button">90 sec to speak</button></div>
+<div class="timer-row"><div id="timer" class="timer" aria-live="off">01:00</div><button class="soft" id="timerPause" type="button">Start / Pause</button><button class="soft" id="timerReset" type="button">Reset</button><span class="note" id="timerNote">Preparation time</span></div>
+<div class="panel panel-pad"><h3 style="margin-bottom:14px">Use these connectors</h3><div class="steps"><span>At first...</span><span>Suddenly...</span><span>Because of that...</span><span>In the end...</span></div><p style="margin-top:16px;margin-bottom:0;color:#5c7169">Your story needs a beginning, a problem, a solution and an ending. Make it unexpected, but make it make sense.</p></div>
+<div class="actions"><span class="note">Tell your teacher the story without reading a script.</span><button class="primary right" data-go="6">Continue to Final Mission →</button></div>
+</section>
+<section class="page" data-page="6">
+<div class="mission-header"><span class="kicker">Mission 06 · 4 min</span><h2>Invent a New Tradition</h2><p class="lead">You are in charge of Christmas this year. Create one new tradition and persuade your teacher to try it.</p></div>
+<div class="panel panel-pad">
+<div class="final-grid">
+<div class="field"><label for="place">Choose a place</label><select id="place"><option value="a snowy mountain cabin">Snowy mountain cabin</option><option value="a sunny beach">Sunny beach</option><option value="a big city rooftop">Big city rooftop</option><option value="a cozy living room">Cozy living room</option></select></div>
+<div class="field"><label for="activity">Choose an activity</label><select id="activity"><option value="a mystery gift exchange">Mystery gift exchange</option><option value="a homemade movie festival">Homemade movie festival</option><option value="a cooking contest">Cooking contest</option><option value="a storytelling competition">Storytelling competition</option></select></div>
+<div class="field"><label for="rule">Add a special rule</label><select id="rule"><option value="everyone must teach someone a new skill">Teach a new skill</option><option value="nobody can use a phone">No phones allowed</option><option value="every gift must be handmade">Handmade gifts only</option><option value="everyone must bring a funny story">Bring a funny story</option></select></div>
+</div>
+<div class="pitch"><div class="label" style="color:#a75b4e;margin-bottom:10px">Your new Christmas tradition</div><p id="pitchText">Our Christmas takes place in a snowy mountain cabin. We have a mystery gift exchange, and everyone must teach someone a new skill.</p></div>
+<div class="challenge"><h3>Final speaking challenge</h3><p>Present your tradition in 45–60 seconds. Explain why people would enjoy it. Then ask your teacher one question.</p></div>
+</div>
+<div class="endcard"><div><div class="label" style="color:#9f4c49">Quest complete</div><h3 style="margin:8px 0 5px;font-family:Georgia,serif;font-size:27px">Merry Christmas, Daniel!</h3><p class="small" style="margin:0">One new expression. One new story. One confident voice.</p></div><button class="outline" id="restart" type="button">Restart lesson</button></div>
+</section>
+</div>
+<footer>English Class · Christmas Quest · An interactive reading and conversation lesson · 2026</footer>
+</main>
+</div>
+<script>
+(function(){
+'use strict';
+var pages=[].slice.call(document.querySelectorAll('.page'));
+var nav=[].slice.call(document.querySelectorAll('nav button'));
+var current=0;
+var maxVisited=0;
+function go(index){
+ index=Number(index);
+ if(index<0||index>=pages.length)return;
+ current=index;maxVisited=Math.max(maxVisited,index);
+ pages.forEach(function(p,i){p.classList.toggle('active',i===index)});
+ nav.forEach(function(b,i){b.classList.toggle('active',i===index);b.setAttribute('aria-current',i===index?'step':'false')});
+ document.getElementById('progressBar').style.width=Math.round(index/6*100)+'%';
+ document.getElementById('progressText').textContent=index===0?'Ready to begin':'Mission '+String(index).padStart(2,'0')+' of 06';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+document.getElementById('focusBtn').addEventListener('click',function(){document.body.classList.toggle('focus');this.textContent=document.body.classList.contains('focus')?'Show menu':'Focus mode'});
+document.querySelectorAll('[data-scene]').forEach(function(btn){btn.addEventListener('click',function(){var node=document.getElementById('scene'+btn.dataset.scene);node.classList.toggle('hidden');btn.textContent=node.classList.contains('hidden')?'Reveal speaking prompt':'Hide speaking prompt'})});
+var stories=[
+{loc:'Cologne, Germany',title:'An Evening at the Market',text:"On a cold December evening, Lina meets her cousin at a Christmas market in Cologne. They walk past wooden stalls, listen to music and buy a warm pretzel. Lina's cousin chooses a handmade ornament for their grandmother. When light snow begins to fall, they decide to head home. Lina realizes the best part of the evening wasn't shopping. It was spending time with someone she loves.",qs:["Why did Lina change her idea of what made the evening special?","Would you enjoy visiting a Christmas market? Explain your answer."],goal:'Look for the difference between buying things and spending time together.'},
+{loc:'Porto Feliz, Brazil',title:'A Christmas in the Summer Heat',text:"It is a hot December evening, and Rafael's family is preparing Christmas dinner outside. Rafael wants to help, but he accidentally buys too much fruit. Instead of getting angry, his sister suggests using the extra fruit to make a colorful dessert. Everyone works together, and the dessert becomes the surprise favorite of the night. Rafael learns that small mistakes can sometimes lead to good ideas.",qs:["What problem did Rafael create, and how did the family solve it?","How would this celebration be different in a colder country?"],goal:'Notice how a mistake becomes an opportunity.'},
+{loc:'A small town, United States',title:'The Almost Empty Donation Box',text:"One week before Christmas, Noah volunteers at a community center. His group wants to collect children's books as gifts, but their donation box is almost empty. Noah comes up with an idea: he records a short video asking neighbors for books they no longer need. Two days later, the box is full. He discovers that generosity does not always require money. Sometimes, it starts with a simple idea.",qs:["Why did Noah decide to make a video?","Do you agree that generosity does not always require money? Give an example."],goal:'Look for the main message, not just the events.'}
+];
+var readingIndex=0;var questionsVisible=false;
+function renderReading(){
+ var s=stories[readingIndex];
+ document.getElementById('readLocation').textContent=s.loc;
+ document.getElementById('readTitle').textContent=s.title;
+ document.getElementById('readText').textContent=s.text;
+ document.getElementById('readQuestion1').textContent='1. '+s.qs[0];
+ document.getElementById('readQuestion2').textContent='2. '+s.qs[1];
+ document.getElementById('readingGoal').textContent=s.goal;
+ document.querySelectorAll('[data-read]').forEach(function(b){b.classList.toggle('active',Number(b.dataset.read)===readingIndex)});
+ questionsVisible=false;document.getElementById('readQuestions').classList.add('hidden');document.getElementById('readReveal').textContent='Show speaking questions';
+}
+document.querySelectorAll('[data-read]').forEach(function(b){b.addEventListener('click',function(){readingIndex=Number(b.dataset.read);renderReading()})});
+document.getElementById('readReveal').addEventListener('click',function(){questionsVisible=!questionsVisible;document.getElementById('readQuestions').classList.toggle('hidden',!questionsVisible);this.textContent=questionsVisible?'Hide speaking questions':'Show speaking questions'});
+var phrases=[
+{q:'Which Christmas tradition sounds most enjoyable to you? Begin with “In my opinion...”',e:'In my opinion, a Christmas market sounds exciting because I like exploring new places.'},
+{q:'Can gifts be meaningful without being expensive? Use “On the other hand...”',e:'Expensive gifts can be impressive. On the other hand, handmade gifts can feel more personal.'},
+{q:'How is Christmas in Brazil different from Germany? Use “Compared with...”',e:'Compared with Germany, Christmas in Brazil usually feels much warmer.'},
+{q:'Which detail from the three stories was unexpected? Begin with “What surprised me was...”',e:'What surprised me was how a simple video helped so many people.'},
+{q:'Why do people enjoy celebrating together? Use “The main reason is...”',e:'The main reason is that being together can make ordinary moments special.'},
+{q:'Which story would you like to join? Begin with “If I had to choose...”',e:'If I had to choose, I would join Lina because I have never visited a Christmas market.'}
+];
+var phraseIndex=0;
+function renderPhrase(){
+ document.querySelectorAll('[data-phrase]').forEach(function(b){b.classList.toggle('selected',Number(b.dataset.phrase)===phraseIndex)});
+ document.getElementById('phrasePrompt').textContent=phrases[phraseIndex].q;
+ document.getElementById('phraseModel').textContent=phrases[phraseIndex].e;
+ document.getElementById('phraseModel').classList.add('hidden');
+ document.getElementById('phraseExample').textContent='Reveal example';
+}
+document.querySelectorAll('[data-phrase]').forEach(function(b){b.addEventListener('click',function(){phraseIndex=Number(b.dataset.phrase);renderPhrase()})});
+document.getElementById('phraseExample').addEventListener('click',function(){var model=document.getElementById('phraseModel');model.classList.toggle('hidden');this.textContent=model.classList.contains('hidden')?'Reveal example':'Hide example'});
+var cases=[
+{title:'The Last-Minute Guest',text:'A friend arrives unexpectedly for Christmas dinner. There is enough food, but no extra seat at the table.',choices:['Move some furniture and make space together.','Invite everyone to eat outside.','Offer a comfortable seat in another room.'],follow:'Why is your plan the best one? What might go wrong? What would you say to the guest?'},
+{title:'The Surprise Visit',text:'Your cousin from Germany is visiting Brazil for the first time in December. He expected cold weather and packed only winter clothes.',choices:['Help him find suitable clothes.','Plan an indoor activity for the afternoon.','Take him shopping and explain Brazilian summer.'],follow:'How would you explain the difference in weather without making him feel embarrassed?'},
+{title:'A Gift Without a Store',text:'You forgot to buy a Christmas present for a friend. All the shops are closed, and you have only one hour.',choices:['Make something using things you have at home.','Write a thoughtful letter or create a photo collage.','Plan an experience you can share after Christmas.'],follow:'Explain why this is a thoughtful gift. What would you say when giving it?'}
+];
+var caseIndex=0;var picked={};
+function renderCase(){
+ var c=cases[caseIndex];
+ document.getElementById('caseLabel').textContent='Situation 0'+(caseIndex+1);
+ document.getElementById('caseTitle').textContent=c.title;
+ document.getElementById('caseText').textContent=c.text;
+ document.getElementById('caseCount').textContent=(caseIndex+1)+' / '+cases.length;
+ var list=document.getElementById('caseChoices');list.innerHTML='';
+ c.choices.forEach(function(x,i){var b=document.createElement('button');b.className='choice'+(picked[caseIndex]===i?' picked':'');b.textContent=x;b.type='button';b.addEventListener('click',function(){picked[caseIndex]=i;renderCase()});list.appendChild(b)});
+ document.getElementById('caseChallenge').classList.toggle('hidden',picked[caseIndex]===undefined);
+ document.getElementById('caseFollowup').textContent=c.follow;
+ document.getElementById('casePrev').disabled=caseIndex===0;document.getElementById('caseNext').disabled=caseIndex===cases.length-1;
+}
+document.getElementById('casePrev').addEventListener('click',function(){if(caseIndex>0){caseIndex--;renderCase()}});
+document.getElementById('caseNext').addEventListener('click',function(){if(caseIndex<cases.length-1){caseIndex++;renderCase()}});
+var clueSets=[
+['An empty shopping mall','A forgetful inventor','All the presents disappear','A message arrives too late'],
+['An airport on Christmas Eve','Two rival detectives','A suitcase goes missing','The owner is someone famous'],
+['A snowy mountain hotel','A nervous chef','The kitchen loses electricity','A surprising guest offers help'],
+['A beach at midnight','A visitor from Germany','The Christmas party is cancelled','Someone has a better idea'],
+['A library after closing time','Three classmates','A mysterious box appears','It contains a handwritten map'],
+['A train stuck in the snow','An exhausted musician','The instruments are lost','Everyone knows the song']
+];
+var clueIndex=0;
+function showClues(){clueSets[clueIndex].forEach(function(x,i){document.getElementById('clue'+i).textContent=x})}
+document.getElementById('shuffle').addEventListener('click',function(){var next=Math.floor(Math.random()*(clueSets.length-1));clueIndex=(clueIndex+1+next)%clueSets.length;showClues()});
+var timerDuration=60;var remaining=60;var interval=null;
+function timeText(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function updateTimer(){document.getElementById('timer').textContent=timeText(remaining)}
+function stopTimer(){if(interval!==null){clearInterval(interval);interval=null}}
+function setTimer(n,label){stopTimer();timerDuration=n;remaining=n;document.getElementById('timerNote').textContent=label;updateTimer()}
+document.getElementById('timerPrep').addEventListener('click',function(){setTimer(60,'Preparation time')});
+document.getElementById('timerSpeak').addEventListener('click',function(){setTimer(90,'Speaking time')});
+document.getElementById('timerReset').addEventListener('click',function(){setTimer(timerDuration,timerDuration===90?'Speaking time':'Preparation time')});
+document.getElementById('timerPause').addEventListener('click',function(){if(interval!==null){stopTimer();return}if(remaining===0)remaining=timerDuration;interval=setInterval(function(){remaining=Math.max(0,remaining-1);updateTimer();if(remaining===0){stopTimer();document.getElementById('timerNote').textContent='Time is up. Great job!'}},1000)});
+function updatePitch(){
+ var place=document.getElementById('place').value;
+ var activity=document.getElementById('activity').value;
+ var rule=document.getElementById('rule').value;
+ document.getElementById('pitchText').textContent='Our Christmas takes place in '+place+'. We have '+activity+', and '+rule+'.';
+}
+['place','activity','rule'].forEach(function(id){document.getElementById(id).addEventListener('change',updatePitch)});
+document.getElementById('restart').addEventListener('click',function(){stopTimer();setTimer(60,'Preparation time');go(0)});
+renderReading();renderPhrase();renderCase();showClues();updatePitch();updateTimer();
+})();
+</script>
+</body>
+</html>
